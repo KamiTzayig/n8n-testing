@@ -63,9 +63,16 @@ services:
     <<: *shared
     ports:
       - 5678:5678
+    command: start --tunnel
+
 
   n8n-worker:
     <<: *shared
     command: worker
     depends_on:
       - n8n
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: always
+    command: tunnel --url http://n8n:5678
