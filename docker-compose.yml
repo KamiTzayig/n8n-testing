@@ -72,7 +72,11 @@ services:
     depends_on:
       - n8n
 
-  cloudflared:
+cloudflared:
     image: cloudflare/cloudflared:latest
     restart: always
-    command: tunnel --url http://n8n:5678
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    command: tunnel run
+    depends_on:
+      - n8n
